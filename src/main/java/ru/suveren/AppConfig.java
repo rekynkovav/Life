@@ -13,7 +13,7 @@ public class AppConfig {
     }
 
     @Bean
-    public Frame frame() {// айдишник этого бина это название метода
+    public Frame frame() {
         Frame frame = new Frame();
         return frame;
     }

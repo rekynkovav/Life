@@ -1,10 +1,5 @@
 package ru.suveren;
 
-
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -14,9 +9,6 @@ import java.awt.event.MouseEvent;
 import java.util.Random;
 
 public class Frame extends JFrame {
-
-//    ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
-//    Life life = context.getBean("life", Life.class);
 
     Life life;
     private Timer timer;
