@@ -15,7 +15,11 @@ import java.util.Random;
 public class Frame extends JFrame {
 
     @Autowired
-    Life life;
+    public void setLife(Life life) {
+        this.life = life;
+    }
+
+    private Life life;
     private Timer timer;
     private JPanel panel;
     private JFrame jFrame;
