@@ -2,6 +2,8 @@ package ru.suveren;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
+
 import java.awt.*;
 
 public class Main {

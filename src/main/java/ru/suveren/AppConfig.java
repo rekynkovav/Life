@@ -1,20 +1,9 @@
 package ru.suveren;
 
-import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ComponentScan("ru.suveren")
 public class AppConfig {
-
-    @Bean
-    public Life life() {
-        Life life = new Life();
-        return life;
-    }
-
-    @Bean
-    public Frame frame() {
-        Frame frame = new Frame();
-        return frame;
-    }
 }

@@ -1,5 +1,8 @@
 package ru.suveren;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,8 +11,10 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Random;
 
+@Component
 public class Frame extends JFrame {
 
+    @Autowired
     Life life;
     private Timer timer;
     private JPanel panel;
