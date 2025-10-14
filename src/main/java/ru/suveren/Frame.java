@@ -1,7 +1,9 @@
 package ru.suveren;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -9,17 +11,25 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Arrays;
 import java.util.Random;
 
 @Component
 public class Frame extends JFrame {
 
+    public JButton getButtonStart() {
+        return buttonStart;
+    }
+    public JButton getButtonRefresh() {
+        return buttonRefresh;
+    }
+
     @Autowired
     public void setLife(Life life) {
         this.life = life;
     }
-
     private Life life;
+    static final int SIZE = 130;
     private Timer timer;
     private JPanel panel;
     private JFrame jFrame;
@@ -29,18 +39,48 @@ public class Frame extends JFrame {
     private JButton buttonRandom;
     private JLabel jLabel;
     private JLabel jLabelArrow;
-    protected static JPanel[][] jPanelArray = new JPanel[Life.SIZE][Life.SIZE];
+    protected JPanel[][] jPanelArray = new JPanel[SIZE][SIZE];
     static final private int RANDOM_PERCENT = 10;
 
+    @PostConstruct
+    public void init(){
+        jFrame = new JFrame();
+        panel = new JPanel();
+
+        buttonRefresh = new JButton("Refresh");
+        buttonStart = new JButton("Start");
+        buttonExit = new JButton("Exit");
+        buttonRandom = new JButton("Random");
+        jLabelArrow = new JLabel("<----------------");
+        jLabel = new JLabel("нарисуй мышкой");
+
+        for (int i = 0, x = 0, y = 0; i < jPanelArray.length; i++, x += 4) {
+            for (int j = 0; j < jPanelArray[i].length; j++, y += 4) {
+                jPanelArray[i][j] = new JPanel();
+                jPanelArray[i][j].setVisible(true);
+                jPanelArray[i][j].setBounds(x, y, 3, 3);
+                jPanelArray[i][j].setBackground(Color.BLACK);
+                panel.add(jPanelArray[i][j]);
+            }
+            y = 0;
+        }
+
+        timer = new Timer(100, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                life.evolution();
+            }
+        });
+    }
+
     protected void created() {
-        jFrame  = new JFrame();
+
         jFrame.setTitle("Игра Жизнь");
         jFrame.setResizable(false);
         jFrame.setSize(706, 557);
         jFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         jFrame.setLocationRelativeTo(null);
 
-        panel = new JPanel();
         panel.setBackground(Color.BLACK);
         panel.setLayout(null);
         panel.setVisible(true);
@@ -48,7 +88,11 @@ public class Frame extends JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if ((JPanel) e.getSource() != null) {
-                    jPanelArray[e.getX() / 4][e.getY() / 4].setBackground(Color.BLUE);
+                    int x = e.getX() / 4;
+                    int y = e.getY() / 4;
+                    if (x < SIZE && y < SIZE && x > 0 && y > 0) {
+                        jPanelArray[x][y].setBackground(Color.BLUE);
+                    }
                 }
             }
         });
@@ -56,44 +100,37 @@ public class Frame extends JFrame {
             @Override
             public void mouseDragged(MouseEvent e) {
                 if ((JPanel) e.getSource() != null) {
-                    jPanelArray[e.getX() / 4][e.getY() / 4].setBackground(Color.BLUE);
+                    int x = e.getX() / 4;
+                    int y = e.getY() / 4;
+                    if (x < SIZE && y < SIZE && x > 0 && y > 0) {
+                        jPanelArray[x][y].setBackground(Color.BLUE);
+                    }
                 }
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
                 if ((JPanel) e.getSource() != null) {
-                    jPanelArray[e.getX() / 4][e.getY() / 4].setBackground(Color.BLUE);
+                    int x = e.getX() / 4;
+                    int y = e.getY() / 4;
+                    if (x < SIZE && y < SIZE && x > 0 && y > 0) {
+                        jPanelArray[x][y].setBackground(Color.BLUE);
+                    }
                 }
             }
         });
         jFrame.add(panel);
 
-        for (int i = 0, x = 0, y = 0; i < jPanelArray.length; i++, x += 4) {
-            for (int j = 0; j < jPanelArray[i].length; j++, y += 4) {
-                jPanelArray[i][j] = new JPanel();
-                jPanelArray[i][j].setVisible(true);
-                jPanelArray[i][j].setBounds(x, y, 4, 4);
-                jPanelArray[i][j].setBackground(Color.BLACK);
-                panel.add(jPanelArray[i][j]);
-            }
-            y = 0;
-        }
-
-        buttonRefresh = new JButton("Refresh");
-        buttonStart = new JButton("Start");
-        buttonExit = new JButton("Exit");
-        buttonRandom = new JButton("Random");
-
         buttonStart.setVisible(true);
         buttonRefresh.setVisible(true);
+        buttonRefresh.setEnabled(false);
         buttonExit.setVisible(true);
         buttonRandom.setVisible(true);
 
-        buttonRefresh.setBounds(560, 180, 80, 35);
-        buttonStart.setBounds(560, 250, 80, 35);
-        buttonExit.setBounds(560, 420, 80, 35);
-        buttonRandom.setBounds(560,320,80, 35);
+        buttonRefresh.setBounds(560, 180, 80, 25);
+        buttonStart.setBounds(560, 230, 80, 25);
+        buttonExit.setBounds(560, 400, 80, 25);
+        buttonRandom.setBounds(560, 300, 83, 25);
 
         buttonStart.setBackground(Color.cyan);
         buttonRefresh.setBackground(Color.cyan);
@@ -118,50 +155,43 @@ public class Frame extends JFrame {
         panel.add(buttonExit);
         panel.add(buttonRandom);
 
-        jLabelArrow = new JLabel("<----------------");
         jLabelArrow.setVisible(true);
-        jLabelArrow.setBounds(520,90,180,10);
+        jLabelArrow.setBounds(520, 90, 180, 10);
         jLabelArrow.setFont(new Font("Verdana", Font.PLAIN, 15));
         panel.add(jLabelArrow);
 
-        jLabel = new JLabel("нарисуй мышкой");
         jLabel.setVisible(true);
-        jLabel.setBounds(520,100,180,35);
+        jLabel.setBounds(520, 100, 180, 35);
         jLabel.setFont(new Font("Verdana", Font.PLAIN, 15));
         panel.add(jLabel);
 
         jFrame.setVisible(true);
-
-        timer = new Timer(100, new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                life.evolution();
-            }
-        });
     }
 
     private void eventButtonRefresh() {
+        buttonRandom.setEnabled(true);
+        buttonStart.setEnabled(true);
         timer.stop();
-        for (int i = 0; i < jPanelArray.length; i++) {
-            for (int j = 0; j < jPanelArray[i].length; j++) {
-                jPanelArray[i][j].setBackground(Color.BLACK);
-            }
-        }
+        Arrays.stream(jPanelArray)
+                .flatMap(Arrays::stream)
+                .forEach(x -> x.setBackground(Color.BLACK));
+    }
+
+    private void eventButtonStart() {
+        buttonRandom.setEnabled(false);
+        timer.start();
+
     }
 
     private void eventButtonRandom() {
-        for (int i = 0; i < (Life.SIZE * Life.SIZE * RANDOM_PERCENT) / 100 ; i++) {
+        for (int i = 0; i < (SIZE * SIZE * RANDOM_PERCENT) / 100; i++) {
             Random r = new Random();
-            int random1 = r.nextInt(Life.SIZE - 1) + 1;
-            int random2 = r.nextInt(Life.SIZE - 1) + 1;
+            int random1 = r.nextInt(SIZE - 1) + 1;
+            int random2 = r.nextInt(SIZE - 1) + 1;
             jPanelArray[random1][random2].setBackground(Color.BLUE);
         }
     }
 
-
-    private void eventButtonStart() {
-        timer.start();
-    }
 
     private void eventButtonExit() {
         System.exit(0);
