@@ -120,7 +120,6 @@ public class Frame extends JFrame {
 
         buttonStart.setVisible(true);
         buttonRefresh.setVisible(true);
-        buttonRefresh.setEnabled(false);
         buttonExit.setVisible(true);
         buttonRandom.setVisible(true);
 
@@ -167,7 +166,6 @@ public class Frame extends JFrame {
 
     private void eventButtonRefresh() {
         buttonRandom.setEnabled(true);
-        buttonStart.setEnabled(true);
         timer.stop();
         Arrays.stream(jPanelArray)
                 .flatMap(Arrays::stream)
