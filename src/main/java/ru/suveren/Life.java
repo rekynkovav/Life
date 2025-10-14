@@ -40,7 +40,7 @@ public class Life {
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 setLifeCount(i, j);
-                if (frame.jPanelArray[i][j].getBackground() == Color.BLUE && lifeCount == 3) {
+                if (frame.jPanelArray[i][j].getBackground() == Color.BLACK && lifeCount == 3) {
                     tempArray[i][j] = 1;
                     continue;
                 }
