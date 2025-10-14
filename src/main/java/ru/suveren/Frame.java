@@ -25,6 +25,7 @@ public class Frame extends JFrame {
     public void setLife(Life life) {
         this.life = life;
     }
+
     private Life life;
     static final int SIZE = 130;
     private Timer timer;
@@ -40,7 +41,7 @@ public class Frame extends JFrame {
     static final private int RANDOM_PERCENT = 10;
 
     @PostConstruct
-    public void init(){
+    public void init() {
         jFrame = new JFrame();
         panel = new JPanel();
 
@@ -96,17 +97,6 @@ public class Frame extends JFrame {
         panel.addMouseMotionListener(new MouseAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
-                if ((JPanel) e.getSource() != null) {
-                    int x = e.getX() / 4;
-                    int y = e.getY() / 4;
-                    if (x < SIZE && y < SIZE && x > 0 && y > 0) {
-                        jPanelArray[x][y].setBackground(Color.BLUE);
-                    }
-                }
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
                 if ((JPanel) e.getSource() != null) {
                     int x = e.getX() / 4;
                     int y = e.getY() / 4;
