@@ -19,8 +19,8 @@ public class Life {
     private byte lifeCount = 0;
 
     private void setLifeCount(int i, int j) {
-        lifeCount = 0;
 
+        lifeCount = 0;
         for (int ii = -1; ii <= 1; ii++) {
             for (int jj = -1; jj <= 1; jj++) {
                 if (ii == 0 && jj == 0) continue;
@@ -40,10 +40,6 @@ public class Life {
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 setLifeCount(i, j);
-                if (frame.jPanelArray[i][j].getBackground() == Color.BLACK && lifeCount == 3) {
-                    tempArray[i][j] = 1;
-                    continue;
-                }
                 if (frame.jPanelArray[i][j].getBackground() == Color.BLUE && lifeCount == 2 || lifeCount == 3) {
                     tempArray[i][j] = 1;
                     continue;

@@ -17,9 +17,6 @@ import java.util.Random;
 @Component
 public class Frame extends JFrame {
 
-    public JButton getButtonStart() {
-        return buttonStart;
-    }
     public JButton getButtonRefresh() {
         return buttonRefresh;
     }
