@@ -1,14 +1,25 @@
 package ru.suveren;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.context.annotation.ComponentScan;
+import ru.suveren.configuration.AppConfig;
 
 import java.awt.*;
 
+@SpringBootApplication
 public class Main {
-    public static void main(String[] args) {
+    private Frame frame;
 
+    @Autowired
+    public void setFrame(Frame frame) {
+        this.frame = frame;
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(Main.class, args);
         EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {

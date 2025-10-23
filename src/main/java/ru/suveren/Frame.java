@@ -2,7 +2,7 @@ package ru.suveren;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
 import javax.swing.*;
@@ -14,12 +14,8 @@ import java.awt.event.MouseEvent;
 import java.util.Arrays;
 import java.util.Random;
 
-@Component
+@Service
 public class Frame extends JFrame {
-
-    public JButton getButtonRefresh() {
-        return buttonRefresh;
-    }
 
     @Autowired
     public void setLife(Life life) {
@@ -35,20 +31,23 @@ public class Frame extends JFrame {
     private JButton buttonRefresh;
     private JButton buttonExit;
     private JButton buttonRandom;
+    private JButton buttonIndex;
     private JLabel jLabel;
     private JLabel jLabelArrow;
-    protected JPanel[][] jPanelArray = new JPanel[SIZE][SIZE];
+    JPanel[][] jPanelArray;
     static final private int RANDOM_PERCENT = 10;
 
     @PostConstruct
     public void init() {
         jFrame = new JFrame();
         panel = new JPanel();
+        jPanelArray = new JPanel[SIZE][SIZE];
 
         buttonRefresh = new JButton("Refresh");
         buttonStart = new JButton("Start");
         buttonExit = new JButton("Exit");
         buttonRandom = new JButton("Random");
+        buttonIndex = new JButton("Info");
         jLabelArrow = new JLabel("<----------------");
         jLabel = new JLabel("нарисуй мышкой");
 
@@ -71,7 +70,7 @@ public class Frame extends JFrame {
         });
     }
 
-    protected void created() {
+    void created() {
 
         jFrame.setTitle("Игра Жизнь");
         jFrame.setResizable(false);
@@ -112,16 +111,19 @@ public class Frame extends JFrame {
         buttonRefresh.setVisible(true);
         buttonExit.setVisible(true);
         buttonRandom.setVisible(true);
+        buttonIndex.setVisible(true);
 
         buttonRefresh.setBounds(560, 180, 80, 25);
         buttonStart.setBounds(560, 230, 80, 25);
         buttonExit.setBounds(560, 400, 80, 25);
         buttonRandom.setBounds(560, 300, 83, 25);
+        buttonRandom.setBounds(560, 350, 83, 25);
 
         buttonStart.setBackground(Color.cyan);
         buttonRefresh.setBackground(Color.cyan);
         buttonExit.setBackground(Color.cyan);
         buttonRandom.setBackground(Color.cyan);
+        buttonIndex.setBackground(Color.cyan);
 
         buttonRefresh.addActionListener(e -> {
             eventButtonRefresh();
@@ -134,6 +136,9 @@ public class Frame extends JFrame {
         });
         buttonRandom.addActionListener(e -> {
             eventButtonRandom();
+        });
+        buttonIndex.addActionListener(e -> {
+            eventButtonIndex();
         });
 
         panel.add(buttonRefresh);
@@ -152,6 +157,11 @@ public class Frame extends JFrame {
         panel.add(jLabel);
 
         jFrame.setVisible(true);
+    }
+
+    private void eventButtonIndex() {
+
+        //сделать что бы отправлял в браузер
     }
 
     private void eventButtonRefresh() {
@@ -182,4 +192,3 @@ public class Frame extends JFrame {
         System.exit(0);
     }
 }
-

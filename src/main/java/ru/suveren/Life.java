@@ -1,25 +1,32 @@
 package ru.suveren;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.awt.*;
 
 import static ru.suveren.Frame.SIZE;
 
-@Component
+@Service
 public class Life {
+    int[][] tempArray;
+    private byte lifeCount;
 
     @Autowired
     public void setFrame(Frame frame) {
         this.frame = frame;
     }
 
+    @PostConstruct
+    public void init(){
+        tempArray = new int[SIZE][SIZE];
+        lifeCount = 0;
+    }
+
     Frame frame;
-    private byte lifeCount = 0;
 
     private void setLifeCount(int i, int j) {
-
         lifeCount = 0;
         for (int ii = -1; ii <= 1; ii++) {
             for (int jj = -1; jj <= 1; jj++) {
@@ -33,9 +40,8 @@ public class Life {
         }
     }
 
-    protected void evolution() {
+    void evolution() {
 
-        int[][] tempArray = new int[SIZE][SIZE];
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 setLifeCount(i, j);
